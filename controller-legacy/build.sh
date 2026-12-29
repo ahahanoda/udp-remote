@@ -8,11 +8,15 @@ BT="$ANDROID_HOME/build-tools/${BUILD_TOOLS_VERSION:-34.0.0}"
 OUT=build
 KS=debug.keystore
 
+# targetSdkVersion 属性は API 4 で追加されたため、aapt には新しい android.jar を使う。
+# Java のコンパイルと dex 化は API 3 の ANDROID_JAR のまま。
+AAPT_JAR="$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)"
+
 rm -rf "$OUT"
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
 # 1. R.java を生成
-"$BT/aapt" package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S res -I "$ANDROID_JAR"
+"$BT/aapt" package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S res -I "$AAPT_JAR"
 
 # 2. Java 6 互換でコンパイル
 find src "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
@@ -24,7 +28,7 @@ find "$OUT/classes" -name '*.class' > "$OUT/classes.txt"
 "$BT/d8" --min-api 3 --lib "$ANDROID_JAR" --output "$OUT/dex" @"$OUT/classes.txt"
 
 # 4. APK にまとめる
-"$BT/aapt" package -f -M AndroidManifest.xml -S res -I "$ANDROID_JAR" -F "$OUT/unsigned.apk"
+"$BT/aapt" package -f -M AndroidManifest.xml -S res -I "$AAPT_JAR" -F "$OUT/unsigned.apk"
 (cd "$OUT/dex" && "$BT/aapt" add ../unsigned.apk classes.dex)
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
 
