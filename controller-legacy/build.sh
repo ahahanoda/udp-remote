@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gradle を使わずに API 3 対応 APK を作る。
-# 必要: ANDROID_HOME, ANDROID_JAR (API 3 の android.jar), JDK 17
+# 必要: ANDROID_HOME, ANDROID_JAR (API 3 の android.jar), JDK 11
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -12,7 +12,7 @@ KS=debug.keystore
 # Java のコンパイルと dex 化は API 3 の ANDROID_JAR のまま。
 AAPT_JAR="$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)"
 
-# PATH 上の javac は新しい JDK のことがあるので、JAVA_HOME (JDK 17) を優先する
+# PATH 上の javac は新しい JDK のことがあるので、JAVA_HOME (JDK 11) を優先する
 if [ -n "${JAVA_HOME:-}" ]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
 javac -version
 

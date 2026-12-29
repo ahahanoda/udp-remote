@@ -11,11 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      # javac -source 1.6 は JDK 20 以降で廃止されたため 17 を使う
+      # javac -source 1.6 が使えるように JDK 11 を使う
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '11'
 
       - name: Install build-tools
         run: |
