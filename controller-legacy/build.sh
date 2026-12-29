@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Gradle を使わずに API 3 対応 APK を作る。
+# 必要: ANDROID_HOME, ANDROID_JAR (API 3 の android.jar), JDK 17
+set -euo pipefail
+cd "$(dirname "$0")"
+
+BT="$ANDROID_HOME/build-tools/${BUILD_TOOLS_VERSION:-34.0.0}"
+OUT=build
+KS=debug.keystore
+
+rm -rf "$OUT"
+mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
+
+# 1. R.java を生成
+"$BT/aapt" package -f -m -J "$OUT/gen" -M AndroidManifest.xml -S res -I "$ANDROID_JAR"
+
+# 2. Java 6 互換でコンパイル
+find src "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
+javac -encoding UTF-8 -source 1.6 -target 1.6 \
+  -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/sources.txt"
+
+# 3. dex に変換
+find "$OUT/classes" -name '*.class' > "$OUT/classes.txt"
+"$BT/d8" --min-api 3 --lib "$ANDROID_JAR" --output "$OUT/dex" @"$OUT/classes.txt"
+
+# 4. APK にまとめる
+"$BT/aapt" package -f -M AndroidManifest.xml -S res -I "$ANDROID_JAR" -F "$OUT/unsigned.apk"
+(cd "$OUT/dex" && "$BT/aapt" add ../unsigned.apk classes.dex)
+"$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"
+
+# 5. デバッグ署名 (古い端末向けに SHA1withRSA の証明書と v1 署名)
+if [ ! -f "$KS" ]; then
+  keytool -genkeypair -keystore "$KS" -storepass android -keypass android \
+    -alias androiddebugkey -keyalg RSA -keysize 2048 -sigalg SHA1withRSA \
+    -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+fi
+"$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
+  --min-sdk-version 3 --v1-signing-enabled true --v2-signing-enabled true \
+  --out "$OUT/controller-legacy.apk" "$OUT/aligned.apk"
+"$BT/apksigner" verify --min-sdk-version 3 "$OUT/controller-legacy.apk"
+echo "OK: $OUT/controller-legacy.apk"

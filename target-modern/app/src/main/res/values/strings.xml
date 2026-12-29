@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">リモコン受信</string>
+    <string name="accessibility_description">同じWi-Fi内のリモコンアプリからの指示で、戻る・ホーム・履歴、スワイプ、タップ、文字入力を実行します。</string>
+</resources>

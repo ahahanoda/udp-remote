@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="#000000"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <EditText android:id="@+id/ip"
+            android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"
+            android:hint="接続先IP (例 192.168.1.10)" android:inputType="textUri" android:singleLine="true" />
+        <EditText android:id="@+id/port"
+            android:layout_width="80dip" android:layout_height="wrap_content"
+            android:hint="ポート" android:inputType="number" android:singleLine="true" />
+    </LinearLayout>
+
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <EditText android:id="@+id/text"
+            android:layout_width="0dip" android:layout_height="wrap_content" android:layout_weight="1"
+            android:hint="送る文字列" android:singleLine="true" />
+        <Button android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="送信" android:tag="SEND_TEXT" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/status"
+        android:layout_width="fill_parent" android:layout_height="wrap_content"
+        android:textColor="#FFFFFF" android:singleLine="true" android:text="準備完了" />
+
+    <LinearLayout android:orientation="horizontal"
+        android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+        <LinearLayout android:orientation="vertical"
+            android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1">
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="戻る" android:tag="NAV:BACK" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="ホーム" android:tag="NAV:HOME" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="履歴" android:tag="NAV:RECENTS" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="音量-" android:tag="VOL:DOWN" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="消音" android:tag="VOL:MUTE" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="音量+" android:tag="VOL:UP" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="前へ" android:tag="MEDIA:PREV" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="再生/停止" android:tag="MEDIA:PLAY_PAUSE" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="次へ" android:tag="MEDIA:NEXT" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical"
+            android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1">
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <TextView android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="上" android:tag="DPAD:UP" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="接続確認" android:tag="PING" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="左" android:tag="DPAD:LEFT" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="決定" android:tag="DPAD:CENTER" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="右" android:tag="DPAD:RIGHT" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal"
+                android:layout_width="fill_parent" android:layout_height="0dip" android:layout_weight="1">
+                <TextView android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" />
+                <Button android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" android:text="下" android:tag="DPAD:DOWN" />
+                <TextView android:layout_width="0dip" android:layout_height="fill_parent" android:layout_weight="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
