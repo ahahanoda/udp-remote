@@ -12,6 +12,10 @@ KS=debug.keystore
 # Java のコンパイルと dex 化は API 3 の ANDROID_JAR のまま。
 AAPT_JAR="$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)"
 
+# PATH 上の javac は新しい JDK のことがあるので、JAVA_HOME (JDK 17) を優先する
+if [ -n "${JAVA_HOME:-}" ]; then export PATH="$JAVA_HOME/bin:$PATH"; fi
+javac -version
+
 rm -rf "$OUT"
 mkdir -p "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
