@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wi-Fiリモコン</string>
+    <string name="app_name">"Wi-Fi Remote"</string>
+    <string name="hint_ip">"Target IP (e.g. 192.168.1.10)"</string>
+    <string name="hint_port">"Port"</string>
+    <string name="hint_text">"Text to send"</string>
+    <string name="send">"Send"</string>
+    <string name="ready">"Ready"</string>
+    <string name="back">"Back"</string>
+    <string name="home">"Home"</string>
+    <string name="recents">"Recents"</string>
+    <string name="up">"Up"</string>
+    <string name="down">"Down"</string>
+    <string name="left">"Left"</string>
+    <string name="right">"Right"</string>
+    <string name="center">"OK"</string>
+    <string name="ping">"Ping"</string>
+    <string name="vol_down">"Vol -"</string>
+    <string name="mute">"Mute"</string>
+    <string name="vol_up">"Vol +"</string>
+    <string name="prev">"Prev"</string>
+    <string name="play_pause">"Play/Pause"</string>
+    <string name="next">"Next"</string>
+    <string name="menu_language">"Language"</string>
+    <string name="enter_ip">"Enter the target IP"</string>
+    <string name="bad_port">"Invalid port number"</string>
+    <string name="sent">"Sent: "</string>
+    <string name="ping_ok">"Connected (PONG)"</string>
+    <string name="unknown_reply">"Unknown reply: "</string>
+    <string name="no_reply">"No reply (check IP, service, Wi-Fi)"</string>
+    <string name="error">"Error: "</string>
 </resources>

@@ -2,13 +2,18 @@ package com.example.remotecontroller;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.MotionEvent;
+import android.view.SubMenu;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -19,12 +24,17 @@ import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
 import java.net.SocketTimeoutException;
+import java.util.Locale;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class MainActivity extends Activity implements View.OnClickListener {
 
     private static final String PREFS = "remote";
     private static final int DEFAULT_PORT = 5555;
+    private static final String KEY_LANGUAGE = "language";
+    private static final int GROUP_LANGUAGE = 1;
+    private static final int ITEM_ENGLISH = 1;
+    private static final int ITEM_JAPANESE = 2;
     private static final int MAX_TEXT = 1000;
     private static final float TRACKBALL_STEP = 0.6f;
     private static final long TRACKBALL_INTERVAL_MS = 150;
@@ -60,6 +70,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        applyLanguage();
         setContentView(R.layout.main);
 
         root = findViewById(R.id.root);
@@ -107,6 +118,48 @@ public class MainActivity extends Activity implements View.OnClickListener {
             sender.interrupt();
         }
         super.onDestroy();
+    }
+
+    // ---- 言語 ----
+
+    private String language() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getString(KEY_LANGUAGE, "en");
+    }
+
+    /** 端末の言語設定に関係なく、このアプリで選んだ言語を使う。 */
+    private void applyLanguage() {
+        Resources res = getResources();
+        Configuration config = new Configuration(res.getConfiguration());
+        config.locale = new Locale(language());
+        res.updateConfiguration(config, res.getDisplayMetrics());
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        SubMenu sub = menu.addSubMenu(R.string.menu_language);
+        // 言語名はどちらの表示でも読めるように固定
+        sub.add(GROUP_LANGUAGE, ITEM_ENGLISH, 0, "English");
+        sub.add(GROUP_LANGUAGE, ITEM_JAPANESE, 1, "日本語");
+        sub.setGroupCheckable(GROUP_LANGUAGE, true, true);
+        sub.findItem("ja".equals(language()) ? ITEM_JAPANESE : ITEM_ENGLISH).setChecked(true);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getGroupId() != GROUP_LANGUAGE) {
+            return super.onOptionsItemSelected(item);
+        }
+        String selected = item.getItemId() == ITEM_JAPANESE ? "ja" : "en";
+        if (!selected.equals(language())) {
+            SharedPreferences.Editor editor = getSharedPreferences(PREFS, MODE_PRIVATE).edit();
+            editor.putString(KEY_LANGUAGE, selected);
+            editor.commit();
+            // 画面を作り直して反映する (recreate() は API 11 以降)
+            finish();
+            startActivity(getIntent());
+        }
+        return true;
     }
 
     private void saveSettings() {
@@ -280,7 +333,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     private void send(String command) {
         String host = ipEdit.getText().toString().trim();
         if (host.length() == 0) {
-            statusView.setText("接続先IPを入力してください");
+            statusView.setText(R.string.enter_ip);
             return;
         }
         int port = DEFAULT_PORT;
@@ -290,13 +343,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
             // 空欄などは既定値
         }
         if (port < 1 || port > 65535) {
-            statusView.setText("ポート番号が不正です");
+            statusView.setText(R.string.bad_port);
             return;
         }
         if (command.length() > MAX_TEXT + 5) {
             command = command.substring(0, MAX_TEXT + 5);
         }
-        statusView.setText("送信: " + command);
+        statusView.setText(getString(R.string.sent) + command);
         queue.offer(new Request(host, port, command));
     }
 
@@ -330,12 +383,13 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 DatagramPacket reply = new DatagramPacket(buffer, buffer.length);
                 socket.receive(reply);
                 String answer = new String(buffer, 0, reply.getLength(), "UTF-8");
-                showStatus("PONG".equals(answer) ? "接続OK (PONG)" : "不明な応答: " + answer);
+                showStatus("PONG".equals(answer) ? getString(R.string.ping_ok)
+                        : getString(R.string.unknown_reply) + answer);
             }
         } catch (SocketTimeoutException e) {
-            showStatus("応答なし (IP・サービス・Wi-Fiを確認)");
+            showStatus(getString(R.string.no_reply));
         } catch (Exception e) {
-            showStatus("エラー: " + e.getMessage());
+            showStatus(getString(R.string.error) + e.getMessage());
         } finally {
             if (socket != null) {
                 socket.close();

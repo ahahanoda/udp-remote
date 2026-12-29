@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">"Wi-Fiリモコン"</string>
+    <string name="hint_ip">"接続先IP (例 192.168.1.10)"</string>
+    <string name="hint_port">"ポート"</string>
+    <string name="hint_text">"送る文字列"</string>
+    <string name="send">"送信"</string>
+    <string name="ready">"準備完了"</string>
+    <string name="back">"戻る"</string>
+    <string name="home">"ホーム"</string>
+    <string name="recents">"履歴"</string>
+    <string name="up">"上"</string>
+    <string name="down">"下"</string>
+    <string name="left">"左"</string>
+    <string name="right">"右"</string>
+    <string name="center">"決定"</string>
+    <string name="ping">"接続確認"</string>
+    <string name="vol_down">"音量-"</string>
+    <string name="mute">"消音"</string>
+    <string name="vol_up">"音量+"</string>
+    <string name="prev">"前へ"</string>
+    <string name="play_pause">"再生/停止"</string>
+    <string name="next">"次へ"</string>
+    <string name="menu_language">"言語 / Language"</string>
+    <string name="enter_ip">"接続先IPを入力してください"</string>
+    <string name="bad_port">"ポート番号が不正です"</string>
+    <string name="sent">"送信: "</string>
+    <string name="ping_ok">"接続OK (PONG)"</string>
+    <string name="unknown_reply">"不明な応答: "</string>
+    <string name="no_reply">"応答なし (IP・サービス・Wi-Fiを確認)"</string>
+    <string name="error">"エラー: "</string>
+</resources>
