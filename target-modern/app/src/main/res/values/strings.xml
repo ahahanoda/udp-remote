@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">リモコン受信</string>
-    <string name="accessibility_description">同じWi-Fi内のリモコンアプリからの指示で、戻る・ホーム・履歴、スワイプ、タップ、文字入力を実行します。</string>
+    <string name="app_name">Remote Receiver</string>
+    <string name="accessibility_description">Performs Back, Home, Recents, swipes, taps and text input on request from the remote app on the same Wi-Fi.</string>
+    <string name="hint_allowed_ip">Allowed controller IP (empty = anyone on LAN)</string>
+    <string name="start">Start service</string>
+    <string name="stop_service">Stop service</string>
+    <string name="open_accessibility">Open accessibility settings</string>
+    <string name="language_button">Language: English</string>
+    <string name="language_title">Language</string>
+    <string name="info">This device\'s IP address:\n%1$s\nUDP port: %2$d\nReceiver service: %3$s\nAccessibility: %4$s</string>
+    <string name="running">Running</string>
+    <string name="stopped">Stopped</string>
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="ip_unavailable">Unavailable</string>
+    <string name="no_wifi">Not connected to Wi-Fi</string>
+    <string name="channel_name">Receiver service</string>
+    <string name="listening">Listening on UDP %1$d</string>
+    <string name="port_error">Cannot open port: %1$s</string>
+    <string name="notification_stop">Stop</string>
+    <string name="enable_accessibility">Please enable the accessibility service</string>
+    <string name="copied">Copied to clipboard</string>
 </resources>

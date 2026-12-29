@@ -135,6 +135,7 @@ public class RemoteAccessibilityService extends AccessibilityService {
     static void copyToClipboard(Context context, String text) {
         context.getSystemService(ClipboardManager.class)
                 .setPrimaryClip(ClipData.newPlainText("remote", text));
-        Toast.makeText(context, "クリップボードにコピーしました", Toast.LENGTH_SHORT).show();
+        Toast.makeText(context, Language.wrap(context).getString(R.string.copied),
+                Toast.LENGTH_SHORT).show();
     }
 }

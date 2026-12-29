@@ -5,6 +5,7 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
 import android.media.AudioManager;
 import android.net.wifi.WifiManager;
@@ -51,9 +52,6 @@ public class RemoteReceiverService extends Service {
     public void onCreate() {
         super.onCreate();
         audio = getSystemService(AudioManager.class);
-        getSystemService(NotificationManager.class).createNotificationChannel(
-                new NotificationChannel(CHANNEL_ID, "受信サービス", NotificationManager.IMPORTANCE_LOW));
-
         // 画面消灯中も受信できるようにする
         wifiLock = getApplicationContext().getSystemService(WifiManager.class)
                 .createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, TAG);
@@ -67,7 +65,13 @@ public class RemoteReceiverService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        startForeground(NOTIFICATION_ID, notification("UDP " + PORT + " で待ち受け中"));
+        // 言語を切り替えた後も反映されるように、毎回作り直す
+        Context text = Language.wrap(this);
+        getSystemService(NotificationManager.class).createNotificationChannel(
+                new NotificationChannel(CHANNEL_ID, text.getString(R.string.channel_name),
+                        NotificationManager.IMPORTANCE_LOW));
+        startForeground(NOTIFICATION_ID,
+                notification(text.getString(R.string.listening, PORT)));
         if (socket == null) {
             startReceiver();
         }
@@ -103,11 +107,12 @@ public class RemoteReceiverService extends Service {
                 PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_menu_send)
-                .setContentTitle("リモコン受信")
+                .setContentTitle(Language.wrap(this).getString(R.string.app_name))
                 .setContentText(text)
                 .setContentIntent(open)
                 .setOngoing(true)
-                .addAction(new Notification.Action.Builder(null, "停止", stop).build())
+                .addAction(new Notification.Action.Builder(null,
+                        Language.wrap(this).getString(R.string.notification_stop), stop).build())
                 .build();
     }
 
@@ -123,7 +128,8 @@ public class RemoteReceiverService extends Service {
                 socket = null;
             }
             getSystemService(NotificationManager.class)
-                    .notify(NOTIFICATION_ID, notification("ポートを開けません: " + e.getMessage()));
+                    .notify(NOTIFICATION_ID, notification(
+                            Language.wrap(this).getString(R.string.port_error, e.getMessage())));
             return;
         }
         running = true;
@@ -181,7 +187,9 @@ public class RemoteReceiverService extends Service {
             } else if (command.startsWith("TEXT:")) {
                 RemoteAccessibilityService.copyToClipboard(this, command.substring(5));
             } else {
-                Toast.makeText(this, "ユーザー補助を有効にしてください", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,
+                        Language.wrap(this).getString(R.string.enable_accessibility),
+                        Toast.LENGTH_SHORT).show();
             }
         }
     }

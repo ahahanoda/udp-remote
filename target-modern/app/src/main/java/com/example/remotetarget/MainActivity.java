@@ -1,6 +1,8 @@
 package com.example.remotetarget;
 
 import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -14,6 +16,7 @@ import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
+import java.util.Arrays;
 import java.util.Collections;
 
 public class MainActivity extends Activity {
@@ -21,9 +24,16 @@ public class MainActivity extends Activity {
     private TextView info;
 
     @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Language.wrap(base));
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setTitle(R.string.app_name);
         setContentView(R.layout.activity_main);
+        findViewById(R.id.language).setOnClickListener(v -> chooseLanguage());
         info = findViewById(R.id.info);
 
         final SharedPreferences prefs =
@@ -64,11 +74,32 @@ public class MainActivity extends Activity {
         refresh();
     }
 
+    private void chooseLanguage() {
+        int current = Arrays.asList(Language.CODES).indexOf(Language.get(this));
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.language_title)
+                .setSingleChoiceItems(Language.NAMES, current, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (which == current) {
+                        return;
+                    }
+                    Language.set(this, Language.CODES[which]);
+                    // 動作中なら通知の文言も作り直す
+                    if (RemoteReceiverService.isRunning()) {
+                        startForegroundService(new Intent(this, RemoteReceiverService.class));
+                    }
+                    recreate();
+                })
+                .show();
+    }
+
     private void refresh() {
-        info.setText("この端末のIPアドレス:\n" + localAddresses()
-                + "\nUDPポート: " + RemoteReceiverService.PORT
-                + "\n受信サービス: " + (RemoteReceiverService.isRunning() ? "動作中" : "停止中")
-                + "\nユーザー補助: " + (RemoteAccessibilityService.get() != null ? "有効" : "無効"));
+        info.setText(getString(R.string.info,
+                localAddresses(),
+                RemoteReceiverService.PORT,
+                getString(RemoteReceiverService.isRunning() ? R.string.running : R.string.stopped),
+                getString(RemoteAccessibilityService.get() != null
+                        ? R.string.enabled : R.string.disabled)));
     }
 
     private String localAddresses() {
@@ -86,8 +117,8 @@ public class MainActivity extends Activity {
                 }
             }
         } catch (SocketException e) {
-            return "取得できません\n";
+            return getString(R.string.ip_unavailable) + "\n";
         }
-        return result.length() == 0 ? "Wi-Fiに接続されていません\n" : result.toString();
+        return result.length() == 0 ? getString(R.string.no_wifi) + "\n" : result.toString();
     }
 }

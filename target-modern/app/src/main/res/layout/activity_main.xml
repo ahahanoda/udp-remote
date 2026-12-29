@@ -20,25 +20,31 @@
             android:id="@+id/allowed_ip"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="許可するコントローラーのIP (空欄=LAN内すべて)"
+            android:hint="@string/hint_allowed_ip"
             android:inputType="textUri" />
 
         <Button
             android:id="@+id/start"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="サービス開始" />
+            android:text="@string/start" />
 
         <Button
             android:id="@+id/stop"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="サービス停止" />
+            android:text="@string/stop_service" />
 
         <Button
             android:id="@+id/accessibility"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="ユーザー補助の設定を開く" />
+            android:text="@string/open_accessibility" />
+
+        <Button
+            android:id="@+id/language"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/language_button" />
     </LinearLayout>
 </ScrollView>

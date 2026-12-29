@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">リモコン受信</string>
+    <string name="accessibility_description">同じWi-Fi内のリモコンアプリからの指示で、戻る・ホーム・履歴、スワイプ、タップ、文字入力を実行します。</string>
+    <string name="hint_allowed_ip">許可するコントローラーのIP (空欄=LAN内すべて)</string>
+    <string name="start">サービス開始</string>
+    <string name="stop_service">サービス停止</string>
+    <string name="open_accessibility">ユーザー補助の設定を開く</string>
+    <string name="language_button">言語 / Language: 日本語</string>
+    <string name="language_title">言語 / Language</string>
+    <string name="info">この端末のIPアドレス:\n%1$s\nUDPポート: %2$d\n受信サービス: %3$s\nユーザー補助: %4$s</string>
+    <string name="running">動作中</string>
+    <string name="stopped">停止中</string>
+    <string name="enabled">有効</string>
+    <string name="disabled">無効</string>
+    <string name="ip_unavailable">取得できません</string>
+    <string name="no_wifi">Wi-Fiに接続されていません</string>
+    <string name="channel_name">受信サービス</string>
+    <string name="listening">UDP %1$d で待ち受け中</string>
+    <string name="port_error">ポートを開けません: %1$s</string>
+    <string name="notification_stop">停止</string>
+    <string name="enable_accessibility">ユーザー補助を有効にしてください</string>
+    <string name="copied">クリップボードにコピーしました</string>
+</resources>
