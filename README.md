@@ -1,7 +1,7 @@
 # Wi-Fiリモコン (UDP)
 
-- `controller-legacy/` 操作する側 (Android 1.5〜)
-- `target-modern/` 操作される側 (Android 11〜)
+- `controller-legacy/` 操作する側 (Android 1.0〜)
+- `target-modern/` 操作される側 (Android 9〜)
 - `.github/workflows/build.yml` 両APKのビルド。成果物は Actions の実行画面下部の Artifacts
 
 ## 使い方 (操作される側)

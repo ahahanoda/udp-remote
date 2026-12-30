@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gradle を使わずに API 3 対応 APK を作る。
+# Gradle を使わずに API 1 (Android 1.0) 対応 APK を作る。
 # 必要: ANDROID_HOME, ANDROID_JAR (API 3 の android.jar), JDK 11
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -27,9 +27,14 @@ find src "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
 javac -encoding UTF-8 -source 1.6 -target 1.6 \
   -bootclasspath "$ANDROID_JAR" -d "$OUT/classes" @"$OUT/sources.txt"
 
+# API 1 の android.jar は配布されていないため、API 3 でコンパイルした後に
+# 参照先がすべて API 1 に存在するかを確認する
+API_VERSIONS="$(ls "$ANDROID_HOME"/platforms/android-*/data/api-versions.xml | sort -V | tail -n 1)"
+python3 -I check_api.py "$API_VERSIONS" 1 "$(command -v javap)" "$OUT/classes"
+
 # 3. dex に変換
 find "$OUT/classes" -name '*.class' > "$OUT/classes.txt"
-"$BT/d8" --min-api 3 --lib "$ANDROID_JAR" --output "$OUT/dex" @"$OUT/classes.txt"
+"$BT/d8" --min-api 1 --lib "$ANDROID_JAR" --output "$OUT/dex" @"$OUT/classes.txt"
 
 # 4. APK にまとめる
 "$BT/aapt" package -f -M AndroidManifest.xml -S res -I "$AAPT_JAR" -F "$OUT/unsigned.apk"
@@ -43,7 +48,7 @@ if [ ! -f "$KS" ]; then
     -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-  --min-sdk-version 3 --v1-signing-enabled true --v2-signing-enabled true \
+  --min-sdk-version 1 --v1-signing-enabled true --v2-signing-enabled true \
   --out "$OUT/controller-legacy.apk" "$OUT/aligned.apk"
-"$BT/apksigner" verify --min-sdk-version 3 "$OUT/controller-legacy.apk"
+"$BT/apksigner" verify --min-sdk-version 1 "$OUT/controller-legacy.apk"
 echo "OK: $OUT/controller-legacy.apk"

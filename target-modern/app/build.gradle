@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId 'com.example.remotetarget'
-        minSdk 30
+        minSdk 28
         targetSdk 30
         versionCode 1
         versionName '1.0'
@@ -24,6 +24,12 @@ android {
                 keyPassword 'android'
             }
         }
+    }
+
+    // 対応範囲より新しい API の使用をビルド時に検出する
+    lint {
+        checkOnly 'NewApi', 'InlinedApi'
+        warningsAsErrors true
     }
 
     compileOptions {

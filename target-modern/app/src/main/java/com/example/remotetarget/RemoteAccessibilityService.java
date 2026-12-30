@@ -8,7 +8,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Path;
 import android.graphics.Rect;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -87,7 +89,14 @@ public class RemoteAccessibilityService extends AccessibilityService {
     }
 
     private Rect screen() {
-        return getSystemService(WindowManager.class).getMaximumWindowMetrics().getBounds();
+        WindowManager windows = getSystemService(WindowManager.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            return windows.getMaximumWindowMetrics().getBounds();
+        }
+        // Android 9〜10
+        DisplayMetrics metrics = new DisplayMetrics();
+        windows.getDefaultDisplay().getRealMetrics(metrics);
+        return new Rect(0, 0, metrics.widthPixels, metrics.heightPixels);
     }
 
     private void swipe(int dx, int dy) {
