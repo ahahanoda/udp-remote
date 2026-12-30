@@ -1,4 +1,4 @@
-# retroid-remote
+# udp-remote
 
 **English** | [日本語](日本語.md)
 
