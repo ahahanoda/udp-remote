@@ -124,6 +124,9 @@ gradle wrapper --gradle-version 8.11.1
 # output: app/build/outputs/apk/debug/app-debug.apk
 ```
 
+### Releasing
+Edit `.github/release-notes.md`, then run **Actions → Build APKs → Run workflow** and enter a tag such as `v1.3`. Both APKs are attached to the new release.
+
 ### Signing
 CI creates a debug keystore and keeps it in the Actions cache. If the cache expires, a new key is generated and the next APK cannot be installed over the old one.
 

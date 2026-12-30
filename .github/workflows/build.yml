@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag such as v1.2 (empty = build only)'
+        required: false
+        default: ''
 
 jobs:
   controller-legacy:
@@ -85,3 +90,26 @@ jobs:
           name: target-modern
           path: target-modern/target-modern.apk
           if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+    needs: [controller-legacy, target-modern]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: apks
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+        run: |
+          gh release create "$TAG" apks/controller-legacy.apk apks/target-modern.apk \
+            --target "$GITHUB_SHA" --title "udp-remote $TAG" \
+            --notes-file .github/release-notes.md
